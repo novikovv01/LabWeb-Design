@@ -56,17 +56,17 @@
 <img class="center-img" src="img_terre.jpg" alt="img_terre">
 <p class="caption">Щоб відцентрувати зображення, слід зробити його блочним за допомогою display:block та встановити для його відступів margin:auto</p>
 
-<div class="box" id="box1">
+<div class="box" id="box1" onclick="this.style.display='none'" style="cursor: pointer;">
   <img src="img_terre.jpg" alt="img_terre">
-  <button onclick="document.getElementById('box1').style.display='none'">Видалити</button>
+  <button>Видалити</button>
 </div>
-<div class="box" id="box2">
+<div class="box" id="box2" onclick="this.style.visibility='hidden'" style="cursor: pointer;">
   <img src="img_lights.jpg" alt="img_lights">
-  <button onclick="document.getElementById('box2').style.visibility='hidden'">Приховати</button>
+  <button>Приховати</button>
 </div>
-<div class="box">
+<div class="box" onclick="document.getElementById('box1').style.display = 'inline-block'; document.getElementById('box2').style.visibility = 'visible'" style="cursor: pointer;">
   <img src="img_forest.jpg" alt="img_forest">
-  <button onclick="document.getElementById('box1').style.display = 'inline-block'; document.getElementById('box2').style.visibility = 'visible'">Скинути все</button>
+  <button>Скинути все</button>
 </div>
 
 </body>

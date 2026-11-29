@@ -1,0 +1,22 @@
+/* Стиль 4 */
+body { font-family: "Courier New", monospace; margin: 20px; line-height: 26px; background-color: #000;
+       display: grid; grid-template-columns: 1fr auto;
+       grid-template-areas: "header header" "nav sidebar" "main main" "footer footer"; }
+
+#header { grid-area: header; color: #84c754; padding: 15px; }
+
+#nav { grid-area: nav; }
+#nav li { color: #84c754; cursor: pointer; }
+#nav li a { color: #84c754; text-decoration: none; }
+#nav li.active, #nav li.active a { font-weight: bold; color: #fff; }
+#nav li:hover { color: #fff; }
+#nav li:hover a { color: #84c754; }
+
+#main { grid-area: main; padding: 10px; color: #84c754; }
+#main a { color: #ffffff; }
+
+#sidebar { grid-area: sidebar; align-self: start; color: #fff; padding: 10px; width: 320px; line-height: 20px;
+           font-size: 80%; border-radius: 4px; border: 1px solid #fff; }
+
+#footer { grid-area: footer; color: #fff; padding: 10px; font-size: 70%; line-height: 14px; border-radius: 4px;
+          text-align: justify; border: 1px solid #fff; }

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Керування взаємним розташуванням HTML-елементів</title>
+<style>
+  body { background-color: white; }
+  .header, .footer, .menu, .content { padding: 15px; box-sizing: border-box; }
+  .header, .footer { background-color: gray; color: white; }
+  .footer { clear: both; }
+
+  .menu { float: left; width: 12%; }
+  .menu ul { list-style-type: none; margin: 0; padding: 0; }
+  .menu li a {
+    display: block;
+    padding: 8px;
+    margin: 4px;
+    background-color: #33b5e5;
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .menu li a:hover { background-color: #0099cc; }
+  .content { float: left; width: 88%; }
+
+  .clearfix::after { content: ""; display: block; clear: both; }
+
+  /* Властивість float */
+  .demo { clear: both; font-size: large; }
+  .demo img { width: 170px; }
+  .float-left img { float: left; }
+  .float-right img { float: right; }
+  .float-none img { float: none; }
+
+  /* Скидання float */
+  .case div { padding: 10px; border-width: 3px; border-style: solid; }
+  .b1 { float: left; border-color: red; }
+  .b2 { float: left; border-color: blue; }
+  .b3 { border-color: green; }
+  .case2 .b2 { clear: left; }
+  .case3 .b2, .case3 .b3 { clear: left; }
+
+  /* Розташування в ряд */
+  .row div { float: left; box-sizing: border-box; padding: 40px; font-weight: bold; font-size: large; }
+  .row2 div { width: 25%; text-align: center; }
+  .r1 { background-color: red; }
+  .r2 { background-color: yellow; }
+  .r3 { background-color: green; }
+  .r4 { background-color: gray; }
+
+  /* Властивість overflow */
+  .visible, .hidden, .scroll, .auto {
+    float: left;
+    width: 240px;
+    height: 83px;
+    border: 1px solid;
+    margin: 10px;
+    background-color: coral;
+  }
+  .visible { overflow: visible; }
+  .hidden { overflow: hidden; }
+  .scroll { overflow: scroll; }
+  .auto { overflow: auto; }
+  .overflow-row { margin-bottom: 70px; }
+
+  /* Властивість columns */
+  .columns { columns: 2; }
+  .columns div { width: 100%; box-sizing: border-box; border: 3px solid #4CAF50; padding: 5px; }
+  .columns img { width: 170px; float: right; }
+  .columns .with-overflow { overflow: auto; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Керування взаємним розташуванням HTML-елементів</h1>
+</div>
+
+<div class="menu">
+  <ul>
+    <li><a href="#float">Властивість float</a></li>
+    <li><a href="#clear">Скидання float</a></li>
+    <li><a href="#row">Розташування в ряд</a></li>
+    <li><a href="#overflow">Властивість overflow</a></li>
+    <li><a href="#columns">Властивість columns</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+  <h2 id="float">Властивість float</h2>
+  <p class="demo float-left"><img src="img_forest.jpg" alt="img_forest">Властивість float визначає, чи повинен елемент плавати, тобто зміщуватися до лівого або правого краю свого контейнера, а решта вмісту, зазвичай текст, обтікає його з протилежного боку. Найчастіше вона застосовується для розміщення зображень усередині абзацу, коли текст має огортати малюнок, а також для створення багатоколонкових макетів. Елемент із float виймається з нормального потоку документа, однак продовжує впливати на розташування навколишнього вмісту. Значення left притискає елемент ліворуч, right – праворуч, а none скасовує обтікання та повертає елемент у звичайний потік.</p>
+  <p class="demo float-right"><img src="img_forest.jpg" alt="img_forest">Властивість float визначає, чи повинен елемент плавати, тобто зміщуватися до лівого або правого краю свого контейнера, а решта вмісту, зазвичай текст, обтікає його з протилежного боку. Найчастіше вона застосовується для розміщення зображень усередині абзацу, коли текст має огортати малюнок, а також для створення багатоколонкових макетів. Елемент із float виймається з нормального потоку документа, однак продовжує впливати на розташування навколишнього вмісту. Значення left притискає елемент ліворуч, right – праворуч, а none скасовує обтікання та повертає елемент у звичайний потік.</p>
+  <p class="demo float-none"><img src="img_forest.jpg" alt="img_forest">Властивість float визначає, чи повинен елемент плавати, тобто зміщуватися до лівого або правого краю свого контейнера, а решта вмісту, зазвичай текст, обтікає його з протилежного боку. Найчастіше вона застосовується для розміщення зображень усередині абзацу, коли текст має огортати малюнок, а також для створення багатоколонкових макетів. Елемент із float виймається з нормального потоку документа, однак продовжує впливати на розташування навколишнього вмісту. Значення left притискає елемент ліворуч, right – праворуч, а none скасовує обтікання та повертає елемент у звичайний потік.</p>
+
+  <h2 id="clear">Скидання float</h2>
+  <div class="case case1 clearfix"><div class="b1">Перший блок</div><div class="b2">Блок 2</div><div class="b3">Блок 3</div></div>
+  <br>
+  <div class="case case2 clearfix"><div class="b1">Перший блок</div><div class="b2">Блок 2</div><div class="b3">Блок 3</div></div>
+  <br>
+  <div class="case case3 clearfix"><div class="b1">Перший блок</div><div class="b2">Блок 2</div><div class="b3">Блок 3</div></div>
+
+  <h2 id="row">Розташування в ряд</h2>
+  <div class="row clearfix">
+    <div class="r1">Блок 1</div><div class="r2">Блок 2</div><div class="r3">Блок 3</div><div class="r4">Широкий блок</div>
+  </div>
+  <br>
+  <div class="row row2 clearfix">
+    <div class="r1">Блок 1</div><div class="r2">Блок 2</div><div class="r3">Блок 3</div><div class="r4">Широкий блок</div>
+  </div>
+
+  <h2 id="overflow">Властивість overflow</h2>
+  <div class="overflow-row clearfix">
+    <div class="visible">Властивість overflow визначає, як слід поводитися контенту, що виходить за межі елемента, в якому він розташований; вона дозволяє керувати відображенням контенту за межами області видимості контейнера</div>
+    <div class="hidden">Властивість overflow визначає, як слід поводитися контенту, що виходить за межі елемента, в якому він розташований; вона дозволяє керувати відображенням контенту за межами області видимості контейнера</div>
+    <div class="scroll">Властивість overflow визначає, як слід поводитися контенту, що виходить за межі елемента, в якому він розташований; вона дозволяє керувати відображенням контенту за межами області видимості контейнера</div>
+    <div class="auto">Властивість overflow визначає, як слід поводитися контенту, що виходить за межі елемента, в якому він розташований; вона дозволяє керувати відображенням контенту за межами області видимості контейнера</div>
+  </div>
+
+  <h2 id="columns">Властивість columns</h2>
+  <div class="columns">
+    <div><img src="img_forest.jpg" alt="img_forest">Без overflow</div>
+    <div class="with-overflow"><img src="img_forest.jpg" alt="img_forest">З overflow</div>
+  </div>
+  <p>Зображення має float:right, тому виймається з нормального потоку й не враховується при визначенні висоти батьківського блоку. У першій колонці блок має висоту лише одного рядка тексту, тож зображення виступає за межі зеленої рамки. У другій колонці оголошення overflow:auto створює новий контекст форматування блоку, який включає плаваючі елементи, тому блок розтягується на всю висоту зображення і воно залишається всередині рамки.</p>
+
+</div>
+
+<div class="footer">Для кращого вивчення матеріалу рекомендується змінювати розмір вікна браузера</div>
+</body>
+</html>

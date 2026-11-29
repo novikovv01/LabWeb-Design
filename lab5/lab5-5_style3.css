@@ -1,0 +1,19 @@
+/* Стиль 3 */
+body { font-family: Verdana, sans-serif; margin: 20px; line-height: 26px; }
+
+#header { color: #4CAF50; }
+
+#nav ul { margin: 0; padding: 0; overflow: hidden; }
+#nav li { width: 165px; float: left; background-color: #555; color: #fff; list-style-type: none; margin: 4px;
+          padding: 2px; text-align: center; cursor: pointer; }
+#nav li a { display: block; color: #fff; text-decoration: none; }
+#nav li.active { background-color: #4CAF50; }
+#nav li:hover { background-color: #999; }
+#nav li:hover a { color: #84c754; }
+
+#main h1, #main h2, #main a { color: #4CAF50; }
+
+#sidebar { background-color: #f1f1f1; padding-left: 10px; border: 1px solid #d4d4d4; }
+#sidebar h3 { color: #4CAF50; }
+
+#footer { padding: 10px; line-height: 14px; font-size: 70%; text-align: justify; }

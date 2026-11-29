@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Використання двовимірної сітки CSS Grid</title>
+<style>
+  * {
+  border-radius: 6px;
+}
+  .grid-basic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;  }
+  .grid-basic div { background: #dce8f2; padding: 15px; text-align: center; }
+  .grid-basic .title { grid-column: span 4; background: #263b50; color: white; }
+  .grid-basic .tall { grid-row: span 2; background: #f2c879; }
+
+  .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
+  .grid-auto div { background: #e5edf5; padding: 25px 15px; text-align: center; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 200px 1fr 180px;
+    grid-template-areas:
+      "header header header"
+      "sidebar main extra"
+      "footer footer footer";
+    gap: 10px;
+  }
+  .layout div { padding: 15px; }
+  .header { grid-area: header; background: #263b50; color: white; }
+  .sidebar { grid-area: sidebar; background: #dce8f2; }
+  .main { grid-area: main; background: #e5edf5; min-height: 150px; }
+  .extra { grid-area: extra; background: #f2c879; }
+  .footer { grid-area: footer; background: #8aa1b5; color: white; }
+</style>
+</head>
+<body>
+
+<h1>Використання двовимірної сітки CSS Grid</h1>
+
+<div class="grid-basic">
+  <div class="title">Заголовок</div>
+  <div class="tall">Високий блок</div>
+  <div>2</div><div>3</div><div>4</div>
+  <div>5</div><div>6</div><div>7</div>
+</div>
+
+<br>
+
+<div class="grid-auto">
+  <div>Картка 1</div><div>Картка 2</div><div>Картка 3</div>
+  <div>Картка 4</div><div>Картка 5</div><div>Картка 6</div>
+</div>
+
+<br>
+
+<div class="layout">
+  <div class="header">header</div>
+  <div class="sidebar">sidebar</div>
+  <div class="main">main</div>
+  <div class="extra">extra</div>
+  <div class="footer">footer</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Використання технології Flexbox в CSS</title>
+<style>
+  * {
+  border-radius: 6px;
+}
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  h2 { margin-top: 35px; }
+
+  /* ---- 1. Навігаційна панель ---- */
+  .navbar { display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 25px; background: #263b50; color: white; }
+  .logo { font-size: 24px; font-weight: bold; }
+  .nav-links { display: flex; gap: 20px; }
+  .nav-links a { color: white; text-decoration: none; }
+  .nav-links a:hover { text-decoration: underline; }
+  .login-btn { padding: 8px 16px; border: none; border-radius: 4px; background: #f2c879; cursor: pointer; }
+
+  /* ---- 2. Вирівнювання та порядок ---- */
+  .container { display: flex; justify-content: space-around; align-items: center;
+               background: #f4f4f4; padding: 20px 0; }
+  .item { width: 150px; min-height: 100px; padding: 15px; text-align: center; background: #dce8f2; }
+  .item.special { order: -1; background: #f2c879; }
+
+  /* ---- 3. Адаптивна сітка карток ---- */
+  .cards { display: flex; flex-wrap: wrap; gap: 20px; }
+  .card { flex: 1 1 300px; padding: 20px; background: #e5edf5; }
+  .card h3 { margin-top: 0; }
+</style>
+</head>
+<body>
+<h1>Використання технології Flexbox в CSS</h1>
+
+<h2>1. Гнучка верхня панель навігації</h2>
+<div class="navbar">
+  <div class="logo">MySite</div>
+  <div class="nav-links">
+    <a href="#">Головна</a>
+    <a href="#">Про нас</a>
+    <a href="#">Послуги</a>
+    <a href="#">Контакти</a>
+  </div>
+  <button class="login-btn">Увійти</button>
+</div>
+
+<h2>2. Вирівнювання та порядок відображення</h2>
+<div class="container">
+  <div class="item">Блок 1</div>
+  <div class="item">Блок 2</div>
+  <div class="item special">Блок 3 (.special, order: -1)</div>
+  <div class="item">Блок 4<br>з трохи більшим текстом, щоб висота відрізнялась</div>
+</div>
+
+<h2>3. Адаптивна сітка з вирівнюванням висоти</h2>
+<div class="cards">
+  <div class="card"><h3>Картка 1</h3><p>Короткий опис.</p></div>
+  <div class="card"><h3>Картка 2</h3><p>Трохи довший опис картки, який займає кілька рядків тексту, щоб висота відрізнялася від сусідніх карток.</p></div>
+  <div class="card"><h3>Картка 3</h3><p>Дуже довгий опис: Flexbox автоматично розтягує всі картки одного рядка до висоти найвищої з них, тому не потрібно вручну задавати висоту або використовувати JavaScript для синхронізації розмірів. Цей текст навмисно зроблено найдовшим.</p></div>
+  <div class="card"><h3>Картка 4</h3><p>Середній за обсягом опис картки для демонстрації.</p></div>
+  <div class="card"><h3>Картка 5</h3><p>Короткий текст.</p></div>
+</div>
+</body>
+</html>

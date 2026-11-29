@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Застосування властивості display</title>
+<style>
+  ul { background-color: #333; padding: 14px; list-style-type: none; }
+  li { font-size: 20px; padding: 10px; }
+  li a { color: white; text-decoration: none; padding: 14px; }
+  li a:hover { background-color: #111; }
+  .menu-block li { display: block; }
+  .menu-inline li { display: inline; }
+  .menu-inline-block li { display: inline-block; }
+
+  .sentence span {
+    width: 100px;
+    height: 100px;
+    background-color: aqua;
+    border: 1px solid red;
+    padding: 5px;
+  }
+  .span-block span { display: block; }
+  .span-inline span { display: inline; }
+  .span-inline-block span { display: inline-block; }
+
+  .center-img { display: block; margin: auto; width: 20%; border: 2px solid red; }
+  .caption { width: 20%; margin: 0 auto; text-align: center; border: 2px solid red; }
+
+  .box { display: inline-block; vertical-align: top; width: 120px; border: 1px solid gray; }
+  .box img { display: block; width: 100%; }
+  .box button { width: 100%; }
+</style>
+</head>
+<body>
+
+<ul class="menu-block">
+  <li><a href="https://www.w3schools.com/html/">HTML</a></li>
+  <li><a href="https://www.w3schools.com/css/">CSS</a></li>
+  <li><a href="https://www.w3schools.com/js/">JavaScript</a></li>
+</ul>
+<ul class="menu-inline">
+  <li><a href="https://www.w3schools.com/html/">HTML</a></li>
+  <li><a href="https://www.w3schools.com/css/">CSS</a></li>
+  <li><a href="https://www.w3schools.com/js/">JavaScript</a></li>
+</ul>
+<ul class="menu-inline-block">
+  <li><a href="https://www.w3schools.com/html/">HTML</a></li>
+  <li><a href="https://www.w3schools.com/css/">CSS</a></li>
+  <li><a href="https://www.w3schools.com/js/">JavaScript</a></li>
+</ul>
+
+<p class="sentence span-block">Властивість display визначає, як елемент повинен бути відображений на сторінці, та вказує на тип відображення елемента, який може мати <span>значення</span> <span>block</span>, inline, inline-block, none, flex, grid і тому подібні</p>
+<p class="sentence span-inline">Властивість display визначає, як елемент повинен бути відображений на сторінці, та вказує на тип відображення елемента, який може мати <span>значення</span> <span>block</span>, inline, inline-block, none, flex, grid і тому подібні</p>
+<p class="sentence span-inline-block">Властивість display визначає, як елемент повинен бути відображений на сторінці, та вказує на тип відображення елемента, який може мати <span>значення</span> <span>block</span>, inline, inline-block, none, flex, grid і тому подібні</p>
+
+<img class="center-img" src="img_terre.jpg" alt="img_terre">
+<p class="caption">Щоб відцентрувати зображення, слід зробити його блочним за допомогою display:block та встановити для його відступів margin:auto</p>
+
+<div class="box" id="box1">
+  <img src="img_terre.jpg" alt="img_terre">
+  <button onclick="document.getElementById('box1').style.display='none'">Видалити</button>
+</div>
+<div class="box" id="box2">
+  <img src="img_lights.jpg" alt="img_lights">
+  <button onclick="document.getElementById('box2').style.visibility='hidden'">Приховати</button>
+</div>
+<div class="box">
+  <img src="img_forest.jpg" alt="img_forest">
+  <button onclick="document.getElementById('box1').style.display = 'inline-block'; document.getElementById('box2').style.visibility = 'visible'">Скинути все</button>
+</div>
+
+</body>
+</html>

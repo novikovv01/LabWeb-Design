@@ -1,0 +1,25 @@
+/* Стиль 1 */
+* {
+  border-radius: 6px;
+}
+
+body { font-family: "Lucida Sans", sans-serif; margin: 20px; line-height: 26px; }
+
+#header { color: #fff; background-color: #4CAF50; padding: 15px; margin: 4px 0; border-radius: 4px; }
+#header h1 { margin: 0; font-size: 1.6em; }
+#header p { margin: 0; font-size: 0.8em; }
+
+#nav { width: 200px; float: left; }
+#nav ul { margin: 0; padding: 0; }
+#nav li { background-color: #f1f1f1; border: 1px solid #d4d4d4; list-style-type: none; padding: 2px; cursor: pointer; }
+#nav li a { display: block; color: #000; text-decoration: none; }
+#nav li.active { font-weight: bold; background-color: #4CAF50; }
+#nav li:hover { background-color: #fff; }
+
+/* Ширина основної колонки = 100% - 2 * (200px + 10px) - внутрішні відступи; еквівалент margin: 0 210px */
+#main { float: left; width: calc(100% - 441px); padding: 10px; margin: 0 10px; }
+
+#sidebar { float: right; width: 180px; padding: 10px; color: #fff; background-color: #32a4e7; }
+
+#footer { clear: both; background-color: #f1f1f1; padding: 10px; font-size: 70%; line-height: 14px;
+          text-align: justify; border: 1px solid #d4d4d4; }

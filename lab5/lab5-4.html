@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Макет веб-сайту</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial; padding: 10px; background: #f1f1f1; }
+
+  .header { padding: 30px; text-align: center; background: white; }
+  .header h1 { font-size: 50px; }
+
+  .topnav { overflow: hidden; background-color: #333; }
+  .topnav a { float: left; display: block; color: #f2f2f2; text-align: center; padding: 14px 16px; text-decoration: none; }
+  .topnav a:hover { background-color: #ddd; color: black; }
+  .topnav a.right { float: right; }
+
+  .leftcolumn { float: left; width: 75%; }
+  .rightcolumn { float: left; width: 25%; padding-left: 20px; }
+  .row:after { content: ""; display: table; clear: both; }
+
+  .card { background-color: white; padding: 20px; margin-top: 20px; }
+  .card h2 { text-transform: uppercase; }
+  .fakeimg { background-color: #aaa; width: 100%; height: 200px; padding: 20px; }
+
+  .footer { padding: 20px; margin-top: 20px; text-align: center; background: #ddd; }
+
+  @media screen and (max-width: 900px) {
+    .leftcolumn, .rightcolumn { width: 100%; padding: 0; }
+  }
+  @media screen and (max-width: 500px) {
+    .topnav a { float: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Макет веб-сайту</h1>
+  <p>Змініть розмір вікна браузера, щоб побачити ефект.</p>
+</div>
+
+<div class="topnav">
+  <a href="#">Посилання 1</a>
+  <a href="#">Посилання 2</a>
+  <a href="#">Посилання 3</a>
+  <a href="#">Посилання 4</a>
+  <a href="#" class="right">Посилання 5</a>
+</div>
+
+<div class="row">
+  <div class="leftcolumn">
+    <div class="card">
+      <h2>Назва заголовка 1</h2>
+      <h5>Опис заголовка, дата замовлення</h5>
+      <div class="fakeimg">Зображення</div>
+      <p>Якийсь текст...</p>
+      <p>Використовуючи код CSS, ми створили адаптивний макет веб-сайту, який змінюється між двома стовпцями та стовпцями повної ширини залежно від ширини екрана. Якщо ширина екрана менше 900 пікселів, два стовпці розміщуються один під одним, а не поруч. Якщо ширина екрана менше 500 пікселів, навігаційні посилання розміщуються одне під одним, а не поруч.</p>
+    </div>
+    <div class="card">
+      <h2>Назва заголовка 2</h2>
+      <h5>Опис заголовка, дата замовлення</h5>
+      <div class="fakeimg">Зображення</div>
+      <p>Якийсь текст...</p>
+      <p>Основний вміст – це найбільша та найважливіша частина сайту. Вміст зазвичай подається з різною шириною стовпців, при цьому більшість місця зарезервовано для основного вмісту. Побічний вміст (якщо такий є) часто використовується як альтернативна навігація або для визначення інформації, що стосується основного вмісту.</p>
+    </div>
+  </div>
+  <div class="rightcolumn">
+    <div class="card">
+      <h3>Про мене</h3>
+      <div class="fakeimg" style="height: 100px;">Зображення</div>
+      <p>Деякий текст про мене та про можливості застосування CSS...</p>
+    </div>
+    <div class="card">
+      <h3>Популярний пост</h3>
+      <div class="fakeimg" style="height: 80px;">Зображення 1</div><br>
+      <div class="fakeimg" style="height: 80px;">Зображення 2</div><br>
+      <div class="fakeimg" style="height: 80px;">Зображення 3</div>
+    </div>
+    <div class="card">
+      <h3>Follow Me</h3>
+      <p>Деякий текст для заохочення...</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <h2>Нижній колонтитул</h2>
+</div>
+
+</body>
+</html>

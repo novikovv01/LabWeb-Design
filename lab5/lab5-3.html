@@ -5,7 +5,7 @@
 <title>Розташування та позиціонування HTML-елементів</title>
 <style>
   body { margin: 0; }
-  section h2, section p { margin-left: 20px; margin-right: 20px; }
+  h2, p { margin-left: 20px; margin-right: 20px; }
   .clearfix::after { content: ""; display: block; clear: both; }
 
   /* Верхнє меню */
@@ -63,51 +63,39 @@
   <li><a href="#zindex">Z-index</a></li>
 </ul>
 
-<section id="position">
-  <h2>Position</h2>
-  <div class="row1">
-    <div class="box static">Static</div>
-    <div class="box relative">Relative</div>
-    <div class="box sticky">Sticky</div>
-    <div class="box absolute">Absolute</div>
-    <div class="box fixed">Fixed</div>
-  </div>
-  <p><b>Пояснення.</b> Блок із position:fixed, як і блок із position:absolute, виймається з нормального потоку документа й не займає місця в ряду. Без явного значення left він опинився б у тому самому місці, де й блок Absolute, і перекрив би його. Оголошення left:780px зсуває його по горизонталі відносно вікна браузера, щоб він не лежав поверх інших блоків ряду; до того ж fixed прив'язується до вікна, а не до сторінки, тому під час прокручування блок залишається на місці.</p>
-  <div class="row2">
-    <div class="box fixed">Fixed</div>
-    <div class="box absolute">Absolute</div>
-    <div class="box relative" style="left: 580px;">Relative</div>
-    <div class="box sticky" style="top: 0;">Sticky</div>
-    <div class="box static">Static</div>
-  </div>
-  <p><b>Пояснення.</b> Блоки Fixed і Absolute вийняті з потоку, тому ті, що йдуть за ними, займають їхнє місце в ряду й зсуваються ліворуч. Absolute лишається в позиції, де він був би в потоці, а Fixed зсунутий на left:780px і прив'язаний до вікна. Relative зсувається на 580px праворуч від свого звичайного місця, але місце, яке він займав у потоці, залишається порожнім. Sticky із top:0 поводиться як relative, доки під час прокручування не досягне верху вікна, а потім «прилипає» до нього (в межах свого батьківського блоку). Static розташований у звичайному потоці й не підлягає зсувам.</p>
-</section>
+<h2 id="position">Position</h2>
+<div class="box static">Static</div>
+<div class="box relative">Relative</div>
+<div class="box sticky">Sticky</div>
+<div class="box absolute">Absolute</div>
+<div class="box fixed">Fixed</div>
+<p><b>Пояснення.</b> Блок із position:fixed, як і блок із position:absolute, виймається з нормального потоку документа й не займає місця в ряду. Без явного значення left він опинився б у тому самому місці, де й блок Absolute, і перекрив би його. Оголошення left:780px зсуває його по горизонталі відносно вікна браузера, щоб він не лежав поверх інших блоків ряду; до того ж fixed прив'язується до вікна, а не до сторінки, тому під час прокручування блок залишається на місці.</p>
+<div class="box fixed">Fixed</div>
+<div class="box absolute">Absolute</div>
+<div class="box relative" style="left: 580px;">Relative</div>
+<div class="box sticky" style="top: 0;">Sticky</div>
+<div class="box static">Static</div>
+<p><b>Пояснення.</b> Блоки Fixed і Absolute вийняті з потоку, тому ті, що йдуть за ними, займають їхнє місце в ряду й зсуваються ліворуч. Absolute лишається в позиції, де він був би в потоці, а Fixed зсунутий на left:780px і прив'язаний до вікна. Relative зсувається на 580px праворуч від свого звичайного місця, але місце, яке він займав у потоці, залишається порожнім. Sticky із top:0 поводиться як relative, доки під час прокручування не досягне верху вікна, а потім «прилипає» до нього (в межах свого батьківського блоку). Static розташований у звичайному потоці й не підлягає зсувам.</p>
 
-<section id="floating">
-  <h2>Floating</h2>
-  <div class="floating clearfix">
-    <img src="img_terre.jpg" alt="img_terre"><img src="img_lights.jpg" alt="img_lights"><img src="img_forest.jpg" alt="img_forest">
-  </div>
-</section>
+<h2 id="floating">Floating</h2>
+<div class="floating clearfix">
+  <img src="img_terre.jpg" alt="img_terre"><img src="img_lights.jpg" alt="img_lights"><img src="img_forest.jpg" alt="img_forest">
+</div>
 
-<section id="flex">
-  <h2>Flex</h2>
-  <div class="flex">
-    <div><span>H</span>ere, the first letter of this text is embedded in a span element with the following parameters: a width of the span element is 0.7 of the current font size, the font-size of the span element is 400% and the line-height is 100%, the font of the letter in the span will be in "Algerian"</div>
-    <div><span>Т</span>ут перша літера цього тексту вбудована в елемент span з такими параметрами: ширина елемента span становить 0,7 поточного розміру шрифту, розмір шрифту елемента span дорівнює 400%, висота рядка – 100%, а шрифт літери в span буде "Algerian"</div>
-  </div>
-</section>
+<h2 id="flex">Flex</h2>
+<div class="flex">
+  <div><span>H</span>ere, the first letter of this text is embedded in a span element with the following parameters: a width of the span element is 0.7 of the current font size, the font-size of the span element is 400% and the line-height is 100%, the font of the letter in the span will be in "Algerian"</div>
+  <div><span>Т</span>ут перша літера цього тексту вбудована в елемент span з такими параметрами: ширина елемента span становить 0,7 поточного розміру шрифту, розмір шрифту елемента span дорівнює 400%, висота рядка – 100%, а шрифт літери в span буде "Algerian"</div>
+</div>
 
-<section id="zindex">
-  <h2>Z-index</h2>
-  <div class="zwrap">
-    <img src="img_tree.png" alt="img_tree">
-    <div class="z1"></div>
-    <div class="z2"></div>
-    <div class="z3"></div>
-  </div>
-  <p><b>Пояснення.</b> Усі чотири елементи позиціоновані абсолютно всередині контейнера з position:relative, а порядок їх накладання визначається значенням z-index: чим воно більше, тим вище лежить елемент. Зображення (z-index:-2) розташоване найнижче – позаду всіх блоків, тож воно видне крізь перший блок, який має лише рамку й не має фону. Перший блок (1) лежить під зеленим третім (2) і сірим другим (3), а сірий блок із найбільшим значенням перекриває зелений там, де вони перетинаються.</p>
-</section>
+<h2 id="zindex">Z-index</h2>
+<div class="zwrap">
+  <img src="img_tree.png" alt="img_tree">
+  <div class="z1"></div>
+  <div class="z2"></div>
+  <div class="z3"></div>
+</div>
+<p><b>Пояснення.</b> Усі чотири елементи позиціоновані абсолютно всередині контейнера з position:relative, а порядок їх накладання визначається значенням z-index: чим воно більше, тим вище лежить елемент. Зображення (z-index:-2) розташоване найнижче – позаду всіх блоків, тож воно видне крізь перший блок, який має лише рамку й не має фону. Перший блок (1) лежить під зеленим третім (2) і сірим другим (3), а сірий блок із найбільшим значенням перекриває зелений там, де вони перетинаються.</p>
 
 </body>
 </html>
